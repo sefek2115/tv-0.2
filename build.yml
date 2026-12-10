@@ -1,0 +1,47 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Pobierz repo
+        uses: actions/checkout@v6
+
+      - name: Ułóż pliki w foldery
+        run: |
+          mkdir -p _build
+          cp build.gradle settings.gradle gradle.properties _build/
+          # plik "a__b__c.txt" ląduje jako a/b/c.txt
+          for f in *__*; do
+            dest="_build/$(echo "$f" | sed 's#__#/#g')"
+            mkdir -p "$(dirname "$dest")"
+            cp "$f" "$dest"
+          done
+          echo "Plików w projekcie: $(find _build/src -type f | wc -l)"
+
+      - name: Java 25
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.8.2'
+
+      - name: Build
+        working-directory: _build
+        run: gradle build --no-daemon --stacktrace
+
+      - name: Wgraj gotowego jara
+        uses: actions/upload-artifact@v7
+        with:
+          name: mediablocks-mod
+          path: |
+            _build/build/libs/*.jar
+            !_build/build/libs/*-sources.jar

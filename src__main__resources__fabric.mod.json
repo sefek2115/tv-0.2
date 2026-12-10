@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "mediablocks",
+  "version": "${version}",
+  "name": "MediaBlocks",
+  "description": "Telewizory i radio z YouTube (Minecraft 26.1.2, WATERMeDIA).",
+  "authors": [
+    "MediaBlocks"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "pl.mediablocks.MediaBlocks"
+    ],
+    "client": [
+      "pl.mediablocks.MediaBlocksClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "recommends": {
+    "watermedia": ">=3.0.4",
+    "watermedia_binaries": ">=3.0.4"
+  }
+}
